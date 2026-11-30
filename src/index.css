@@ -274,6 +274,8 @@ section.block { padding-block: clamp(80px, 11vw, 136px) 0; }
 .plan-cta { margin-top: auto; padding-top: 26px; display: grid; gap: 10px; justify-items: center; }
 .plan-cta .btn { width: 100%; background: var(--p-btn); color: var(--p-btn-fg); border-color: var(--p-btn); font-weight: 600; transition: background-color .35s ease, color .35s ease, transform 120ms var(--ease-out); }
 .plan-cta small { font-size: 13px; color: var(--p-2); }
+.plans-note { max-width: 640px; margin: 20px auto 0; text-align: center; font-size: 13px; line-height: 1.5; color: var(--muted-foreground); }
+.plans-note a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
 
 /* Sign-up */
