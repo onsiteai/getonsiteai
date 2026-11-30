@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import posthog from 'posthog-js'
+import { Link } from 'react-router-dom'
 import { supabase } from '@/lib/supabase'
 import { Icon, IconSprite, SiteFooter, SiteHeader } from '@/components/Site'
 
@@ -37,7 +38,7 @@ const individualFeatures = ['One user', 'Unlimited jobs & invoices', 'AI estimat
 const teamsFeatures = ['2 or more users', 'Every Individual feature, for everyone', 'Unlimited jobs & invoices', 'AI estimating (Mason AI)', 'Custom estimation worksheets', 'Digital change orders & client approvals', 'Integrated payments', 'Client portal', 'Walkthrough photos', 'Automatic follow-ups']
 
 const faqs = [
-  ['What does Onsite cost?', 'Individual is $75/month for one user, or $70/month billed annually. Teams is $65 per user per month, or $60 per user billed annually. Both start with a 14-day free trial, no credit card needed.'],
+  ['What does Onsite cost?', 'Individual is $75/month for one user, or $70/month billed annually. Teams is $65 per user per month, or $60 per user billed annually. Both start with a 14-day free trial, no credit card needed. Each plan includes a monthly usage limit; if you go over it, you pay as you go for the rest of the month.'],
   ['Who is Onsite for?', 'Solo operators and crews of up to about ten people doing home renovation and remodeling, especially anyone still running bids out of spreadsheets, paper, or text threads.'],
   ['Do my customers need to sign up?', 'No. They get an email link that opens your bid. They can accept, decline, or ask for changes without creating an account or a password.'],
   ['Can I run it from my phone?', 'Yes. Onsite is built for the field first. Create bids, answer customers, and send invoices from your phone, then pick up on a laptop at home if you want a bigger screen.'],
@@ -406,6 +407,7 @@ export default function App() {
               </div>
             </article>
           </div>
+          <p className="plans-note">Each plan includes a monthly usage limit. If your usage goes above it, as shown in your usage dashboard, you'll be asked to pay as you go for the rest of the month. Limits may change; see our <Link to="/terms">Terms of Service</Link> (Section 7).</p>
         </section>
 
         <section className="block wrap" id="join" aria-labelledby="join-h">
