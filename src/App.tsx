@@ -16,10 +16,10 @@ const whys = [
 ]
 
 const tiles = [
-  { screen: 0, label: 'Mason, your AI estimator', title: 'Talk. It builds the bid.', body: 'Describe the job in plain words. Mason knows your rates, your tax and how you word line items.' },
-  { screen: 2, label: 'Customer approval', title: 'Yes, from their phone.', body: 'Customers accept, decline or ask for changes from one link. No account, no password.' },
-  { screen: 3, label: 'Change orders', title: 'Scope creep, signed off.', body: 'Customers approve or decline each extra on its own, so nothing gets done for free.' },
-  { screen: 4, label: 'Invoicing', title: 'Close it out clean.', body: 'One tap turns the job and every approved change into an itemized invoice.' },
+  { screen: 0, label: 'Mason, your AI estimator', title: 'Describe the job. Mason writes the bid.', body: 'Tell it what you saw on the walkthrough. Mason prices every line with your rates and your tax.' },
+  { screen: 2, label: 'Customer approval', title: 'Approved from their phone.', body: 'Customers accept, decline or ask for changes from one link. No account, no password.' },
+  { screen: 3, label: 'Change orders', title: 'Every extra, approved in writing.', body: 'Customers approve or decline each added item on its own, before you do the work.' },
+  { screen: 4, label: 'Invoicing', title: 'Invoice the job in one tap.', body: 'The original bid and every approved change, turned into one itemized invoice.' },
 ]
 
 const featureList = [
@@ -182,16 +182,16 @@ export default function App() {
             <span className="label">How it works</span>
             <h2 id="how-h">Walkthrough to paid invoice. One app.</h2>
           </div>
-          <div className="tiles">
+          <div className="frows">
             {tiles.map((t) => (
-              <article key={t.screen} className="tile">
-                <div className="tile-copy">
+              <article key={t.screen} className="frow">
+                <div className="frow-copy">
                   <span className="label">{t.label}</span>
                   <h3>{t.title}</h3>
                   <p>{t.body}</p>
                   <Link className="more" to={{ pathname: '/how-it-works', hash: `#${steps[t.screen].id}` }}>Learn more<Icon name="chevron" /></Link>
                 </div>
-                <div className="tile-media"><Phone screen={t.screen} /></div>
+                <div className="frow-media"><Phone screen={t.screen} /></div>
               </article>
             ))}
           </div>
