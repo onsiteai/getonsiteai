@@ -143,6 +143,7 @@ section.block { padding-block: clamp(80px, 11vw, 136px) 0; }
 .sec-head h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1; font-weight: 700; letter-spacing: -.04em; }
 .sec-head p { font-size: clamp(18px, 1.8vw, 21px); color: var(--muted-foreground); max-width: 52ch; }
 .sec-head.center { margin-inline: auto; justify-items: center; text-align: center; }
+.sec-head > .label, .hero > .label { font-size: clamp(17px, 1.7vw, 21px); font-weight: 600; }
 
 /* Why */
 .whys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
