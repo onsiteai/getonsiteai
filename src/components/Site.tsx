@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import posthog from 'posthog-js'
 import { APP_LOGIN_URL } from '@/lib/links'
 
 export function IconSprite() {
@@ -16,6 +17,7 @@ export function IconSprite() {
         <path d="M12 8.4 15.6 12 12 15.6 8.4 12Z" fill="currentColor" />
       </symbol>
       <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
       <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
       <symbol id="arrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol>
       <symbol id="arrowLeft" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
@@ -78,6 +80,35 @@ export function SiteFooter() {
   )
 }
 
+export function CtaBand({ location }: { location: string }) {
+  return (
+    <section className="cta-band wrap" aria-labelledby="cta-h">
+      <h2 id="cta-h">Your next bid could be out tonight.</h2>
+      <p>Free for 14 days. No credit card needed.</p>
+      <Link className="btn brand lg" to={{ pathname: '/', hash: '#join' }} onClick={() => posthog.capture('cta_clicked', { location, label: 'start_free' })}>Start free</Link>
+    </section>
+  )
+}
+
+export function SubPage({ label, title, lede, location, children }: { label: string; title: string; lede: string; location: string; children: ReactNode }) {
+  return (
+    <>
+      <IconSprite />
+      <SiteHeader />
+      <main className="gutter">
+        <section className="hero sub wrap" aria-labelledby="sub-h">
+          <span className="label">{label}</span>
+          <h1 id="sub-h">{title}</h1>
+          <p className="lede">{lede}</p>
+        </section>
+        {children}
+        <CtaBand location={location} />
+      </main>
+      <SiteFooter />
+    </>
+  )
+}
+
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
   return (
     <>
@@ -97,12 +128,21 @@ export function LegalPage({ title, updated, children }: { title: string; updated
 }
 
 // React Router keeps the old scroll position between routes; reset it, or jump to the #section a link asked for.
+// Subpages are lazy-loaded, so the target may not exist yet: keep looking for up to a second.
 export function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    const target = hash && document.getElementById(hash.slice(1))
-    if (target) target.scrollIntoView({ behavior: 'instant' })
-    else window.scrollTo({ top: 0, behavior: 'instant' })
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    if (!hash) return
+    let frame = 0
+    const started = performance.now()
+    const seek = () => {
+      const target = document.getElementById(hash.slice(1))
+      if (target) target.scrollIntoView({ behavior: 'instant' })
+      else if (performance.now() - started < 1000) frame = requestAnimationFrame(seek)
+    }
+    seek()
+    return () => cancelAnimationFrame(frame)
   }, [pathname, hash])
   return null
 }
